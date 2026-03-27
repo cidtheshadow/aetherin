@@ -305,26 +305,33 @@ body::after {
 
 .hero-stagger-left { align-self: flex-start; text-align: left; }
 .hero-stagger-right { align-self: flex-end; text-align: right; max-width: 500px; }
+.hero-stagger-center { align-self: center; text-align: center; max-width: 1000px; z-index: 20; position: relative; }
 
 .hero-title-main {
   font-family: var(--font-sub);
   font-weight: 800;
-  font-size: clamp(6rem, 18vw, 16rem); /* EXTREME impact */
-  line-height: 0.75;
+  font-size: clamp(4rem, 12vw, 10rem); /* Refined for better fit */
+  line-height: 0.8;
   letter-spacing: -0.06em;
   color: #FFF;
   margin: 0;
   text-transform: uppercase;
 }
 
+.outline-text {
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+    color: transparent;
+    transition: var(--transition-med);
+}
+
 .hero-stagger-right .hero-title-main { 
-    margin-top: -5vh;
+    margin-top: -2vh;
 }
 
 .hero-serif-quote {
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   line-height: 1.4;
   color: var(--text-muted);
   margin-top: 2rem;
@@ -456,22 +463,146 @@ body::after {
 .marquee-content { gap: 120px; }
 .client-logo { font-size: 1.8rem; color: var(--text-dim); opacity: 0.6; }
 
-/* --- Story Section --- */
-.story-section { padding: var(--section-pad) 0; overflow: hidden; }
-.story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
-
-.story-image-container { 
-    max-width: 400px; /* Force-shrunk and centered */
-    margin: 0 auto; 
-    filter: saturate(0.2) contrast(1.2); /* Archive aesthetic */
-    transition: 0.6s var(--easing);
+/* --- Story Section v2: The Manifesto --- */
+.story-v2 { 
+  position: relative; 
+  min-height: 100vh;
+  padding: 15rem 0;
+  display: flex;
+  align-items: center;
+  overflow: visible;
 }
 
-.story-image-container:hover { filter: saturate(0.8) contrast(1.1); }
+.story-background {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100vw;
+  height: 90vh;
+  z-index: -1;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
 
-.story-title { font-family: var(--font-display); font-size: 2.5rem !important; line-height: 1; }
-.story-text { font-size: 0.85rem; color: var(--text-muted); line-height: 1.8; }
-.stat-num { font-size: 2rem !important; }
+.story-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.4) brightness(0.7) contrast(1.1);
+  transform: scale(1.05);
+}
+
+.story-overlay-gradient {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 70%, transparent 20%, #000 100%);
+}
+
+.story-content-v2 {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 100px;
+  width: 100%;
+  z-index: 10;
+}
+
+.technical-log {
+  font-family: var(--font-sub);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  color: var(--accent-orange);
+  display: block;
+  margin-bottom: 3rem;
+}
+
+.story-stats-v2 {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.stat-box { position: relative; padding-left: 20px; }
+.stat-line { 
+  position: absolute; 
+  left: 0; top: 0; 
+  width: 2px; height: 100%; 
+  background: var(--accent-orange); 
+  opacity: 0.4;
+}
+
+.stat-val { 
+  display: block; 
+  font-family: var(--font-sub); 
+  font-size: 2.5rem; 
+  font-weight: 800; 
+  line-height: 1; 
+  margin-bottom: 5px;
+}
+
+.stat-tag { 
+  font-size: 0.6rem; 
+  letter-spacing: 0.2em; 
+  color: var(--text-muted); 
+  text-transform: uppercase; 
+  font-weight: 800;
+}
+
+.story-title-v2 {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 6rem) !important;
+  line-height: 0.9;
+  font-weight: 300;
+  margin-bottom: 4rem;
+}
+
+.story-title-v2 span {
+  font-style: italic;
+  color: #FFF;
+  font-weight: 400;
+}
+
+.story-paragraphs { max-width: 650px; }
+
+.manifesto-lead {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  line-height: 1.4;
+  margin-bottom: 2.5rem;
+  color: #DDD;
+}
+
+.manifesto-body {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 2;
+  margin-bottom: 1.5rem;
+}
+
+/* Technical Framing Lines */
+.story-technical-frame {
+  position: absolute;
+  top: 10vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 95vw;
+  height: 80vh;
+  border: 1px solid rgba(255,255,255,0.03);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.story-technical-frame::before {
+    content: "SCANLINE_SYS_v2.0";
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-family: var(--font-sub);
+    font-size: 0.5rem;
+    color: var(--text-dim);
+}
 
 /* --- Team Section --- */
 .team-section { padding: var(--section-pad) 0; }
@@ -496,17 +627,58 @@ body::after {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center 20%;
     mix-blend-mode: luminosity;
-    opacity: 0.8;
-    transition: var(--transition-med);
+    opacity: 0.7;
+    filter: contrast(1.1);
+    transition: 0.8s var(--easing);
 }
+
 .team-card:hover .team-img {
     opacity: 1;
     mix-blend-mode: normal;
-    transform: scale(1.05);
+    transform: scale(1.08);
 }
-.team-name { color: var(--text-primary); margin-top: 20px; font-family: var(--font-sub); font-weight: 700; }
+
+.team-card {
+    transition: 0.6s var(--easing);
+}
+
+.team-img-wrapper { 
+    background: #000;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.4); 
+    border-radius: 4px;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    max-width: 320px;
+    margin: 0 auto;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: border-color 0.6s var(--easing);
+}
+
+.team-card:hover .team-img-wrapper {
+    border-color: var(--accent-orange);
+    box-shadow: 0 0 40px rgba(255, 107, 0, 0.15);
+}
+.team-name { color: var(--text-primary); margin-top: 30px; font-family: var(--font-sub); font-weight: 700; }
 .team-role { color: var(--accent-orange); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em; font-weight: 700; }
+
+.team-philosophy {
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 100px;
+    margin-top: 100px;
+    text-align: center;
+}
+
+.team-philosophy p {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    line-height: 1.3;
+    max-width: 900px;
+    margin: 0 auto;
+    color: var(--text-primary);
+}
 
 /* --- Services --- */
 .services-section { 
