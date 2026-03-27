@@ -813,13 +813,14 @@ body::after {
     background: #050505 !important;
   }
   .hero-stagger-layout { height: 100vh; padding: 120px 25px 60px 25px; gap: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; }
+  .hero-stagger-center { width: 100%; }
   
   .hero-title-main { 
-    font-size: 12.5vw !important; /* Precision scaling for EMPOWER word */
+    font-size: 14vw !important; 
     text-align: center; 
     letter-spacing: -0.05em; 
-    line-height: 0.85;
-    white-space: nowrap; 
+    line-height: 1;
+    white-space: normal; 
     width: 100%;
     margin: 0 auto !important;
   }
@@ -878,12 +879,29 @@ body::after {
   .portfolio-item { min-height: 320px; }
   .project-title { font-size: 1.8rem; }
 
-  /* Section Geometry */
-  .story-grid { grid-template-columns: 1fr; gap: 40px; text-align: center; }
-  .story-title { font-size: 2rem !important; }
-  .story-image-container { max-width: 100%; }
+  /* Story v2 Mobile */
+  .story-v2 { padding: 6rem 0; min-height: auto; }
+  .story-background { height: 75%; top: 50%; border: none; }
+  .story-overlay-gradient { background: linear-gradient(to bottom, #000 0%, transparent 40%, #000 100%); }
+  
+  .story-content-v2 {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+
+  .story-meta-col { order: 2; }
+  .technical-log { margin-bottom: 2rem; }
+  .story-stats-v2 { flex-direction: row; justify-content: center; gap: 40px; }
+  .stat-box { padding-left: 0; padding-top: 15px; }
+  .stat-line { width: 40px; height: 1px; left: 50%; top: 0; transform: translateX(-50%); }
+  
+  .story-main-col { order: 1; }
+  .story-title-v2 { font-size: 3rem !important; margin-bottom: 2rem; }
+  .manifesto-lead { font-size: 1.4rem; margin-bottom: 2rem; }
   
   .team-grid { grid-template-columns: 1fr; }
+  .team-philosophy p { font-size: 1.5rem; }
   .container { padding: 0 20px; }
   
   .footer-main { padding: 80px 0; }
