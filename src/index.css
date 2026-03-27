@@ -475,12 +475,22 @@ body::after {
 
 /* --- Team Section --- */
 .team-section { padding: var(--section-pad) 0; }
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    justify-items: center;
+    margin-top: 4rem;
+}
+
 .team-img-wrapper { 
     background: #000;
     box-shadow: 0 40px 80px rgba(0,0,0,0.4); 
     border-radius: 4px;
     overflow: hidden;
     aspect-ratio: 4/5;
+    max-width: 320px; /* Reduced from taking full width */
+    margin: 0 auto;
 }
 .team-img {
     width: 100%;
