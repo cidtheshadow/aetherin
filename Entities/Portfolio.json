@@ -1,0 +1,55 @@
+{
+  "name": "Portfolio",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Project title"
+    },
+    "client_name": {
+      "type": "string",
+      "description": "Client name"
+    },
+    "description": {
+      "type": "string",
+      "description": "Project description"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "social_media",
+        "app_development",
+        "ui_design",
+        "logo_design",
+        "product_design",
+        "branding"
+      ],
+      "description": "Project category"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "Project image URL"
+    },
+    "technologies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Technologies used in the project"
+    },
+    "results": {
+      "type": "string",
+      "description": "Project results and outcomes"
+    },
+    "project_url": {
+      "type": "string",
+      "description": "Live project URL"
+    }
+  },
+  "required": [
+    "title",
+    "client_name",
+    "description",
+    "category"
+  ]
+}

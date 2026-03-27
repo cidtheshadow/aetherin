@@ -1,0 +1,56 @@
+{
+  "name": "Package",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Package name"
+    },
+    "description": {
+      "type": "string",
+      "description": "Package description"
+    },
+    "price": {
+      "type": "number",
+      "description": "Package price"
+    },
+    "billing_cycle": {
+      "type": "string",
+      "enum": [
+        "monthly",
+        "quarterly",
+        "yearly",
+        "one_time"
+      ],
+      "default": "monthly",
+      "description": "Billing cycle"
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Features included in the package"
+    },
+    "is_popular": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this is the most popular package"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "starter",
+        "professional",
+        "enterprise"
+      ],
+      "description": "Package category"
+    }
+  },
+  "required": [
+    "name",
+    "description",
+    "price",
+    "category"
+  ]
+}

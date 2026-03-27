@@ -1,0 +1,39 @@
+{
+  "name": "Member",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Team member's name"
+    },
+    "role": {
+      "type": "string",
+      "description": "Team member's role in the agency"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "URL for the member's profile picture"
+    },
+    "bio": {
+      "type": "string",
+      "description": "A short bio for the team member"
+    },
+    "linkedin_url": {
+      "type": "string",
+      "description": "URL to the member's LinkedIn profile"
+    },
+    "instagram_url": {
+      "type": "string",
+      "description": "URL to the member's Instagram profile"
+    },
+    "portfolio_url": {
+      "type": "string",
+      "description": "URL to the member's personal portfolio website"
+    }
+  },
+  "required": [
+    "name",
+    "role",
+    "image_url"
+  ]
+}

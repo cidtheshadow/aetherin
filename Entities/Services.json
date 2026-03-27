@@ -1,0 +1,47 @@
+{
+  "name": "Service",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Service name"
+    },
+    "description": {
+      "type": "string",
+      "description": "Service description"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "social_media",
+        "app_development",
+        "ui_design",
+        "logo_design",
+        "product_design",
+        "branding",
+        "marketing"
+      ],
+      "description": "Service category"
+    },
+    "icon": {
+      "type": "string",
+      "description": "Icon name for the service"
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Key features of the service"
+    },
+    "starting_price": {
+      "type": "number",
+      "description": "Starting price for the service"
+    }
+  },
+  "required": [
+    "title",
+    "description",
+    "category"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "name": "Inquiry",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Client name"
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "Client email"
+    },
+    "company": {
+      "type": "string",
+      "description": "Client company"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Client phone number"
+    },
+    "service_interest": {
+      "type": "string",
+      "enum": [
+        "social_media",
+        "app_development",
+        "ui_design",
+        "logo_design",
+        "product_design",
+        "branding",
+        "full_package",
+        "consultation"
+      ],
+      "description": "Service they're interested in"
+    },
+    "budget_range": {
+      "type": "string",
+      "enum": [
+        "under_5k",
+        "5k_10k",
+        "10k_25k",
+        "25k_50k",
+        "50k_plus"
+      ],
+      "description": "Budget range"
+    },
+    "message": {
+      "type": "string",
+      "description": "Client message"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "in_progress",
+        "responded",
+        "closed"
+      ],
+      "default": "new",
+      "description": "Inquiry status"
+    }
+  },
+  "required": [
+    "name",
+    "email",
+    "service_interest",
+    "message"
+  ]
+}
