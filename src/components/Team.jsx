@@ -31,21 +31,21 @@ const Team = () => {
             
             <div className="team-grid">
                 <TeamMember 
-                    name="Tass"
-                    role="Creative Director"
-                    img="assets/team_director.png"
+                    name="Tanush Singla"
+                    role="Overall Lead"
+                    img="assets/team/tanush_singla.png"
                     delay={0.1}
                 />
                 <TeamMember 
-                    name="Elysia"
-                    role="Lead Motion Designer"
-                    img="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1974&auto=format&fit=crop"
+                    name="Md. Sayim"
+                    role="Creative Lead"
+                    img="assets/team/sayim_md.png"
                     delay={0.2}
                 />
                 <TeamMember 
-                    name="Vance"
-                    role="Brand Strategist"
-                    img="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=2070&auto=format&fit=crop"
+                    name="Namit Mehta"
+                    role="PR Lead"
+                    img="assets/team/namit_mehta.jpeg"
                     delay={0.3}
                 />
             </div>
